@@ -2,6 +2,7 @@ from flask import Flask, render_template, request
 import sqlite3
 from datetime import datetime
 import psycopg2
+from detection.detect import detect_attack
 
 app = Flask(__name__)
 
@@ -17,14 +18,16 @@ def login():
     password = request.form['password']
 
     # Save attempt
-    save_attempt(username, password)
+    attack_type = detect_attack(username, password)
 
-    return "Login attempt recorded"
+    save_attempt(username, password, attack_type)
+
+    return f"Detected: {attack_type}"
 
 # Function to save data
 
 
-def save_attempt(username, password):
+def save_attempt(username, password, attack_type):
     conn = psycopg2.connect(
         host="localhost",
         database="adss_db",
@@ -35,9 +38,9 @@ def save_attempt(username, password):
     cursor = conn.cursor()
 
     cursor.execute("""
-        INSERT INTO logs (username, password, time)
-        VALUES (%s, %s, NOW())
-    """, (username, password))
+    INSERT INTO logs (username, password, time, attack_type)
+    VALUES (%s, %s, NOW(), %s)
+    """, (username, password, attack_type))
 
     conn.commit()
     cursor.close()
