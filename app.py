@@ -77,5 +77,38 @@ def save_attempt(username, password, attack_type):
     cursor.close()
     conn.close()
 
+@app.route('/dashboard')
+def dashboard():
+    conn = psycopg2.connect(
+        host="localhost",
+        database="adss_db",
+        user="postgres",
+        password="Abhiboss@333"
+    )
+
+    cursor = conn.cursor()
+
+    # Get attack counts
+    cursor.execute("""
+        SELECT attack_type, COUNT(*)
+        FROM logs
+        GROUP BY attack_type
+    """)
+    attack_data = cursor.fetchall()
+     cursor.execute("""
+        SELECT action, COUNT(*)
+        FROM attacker_actions
+        GROUP BY action
+    """)
+    action_data = cursor.fetchall()
+
+    cursor.close()
+    conn.close()
+
+    return render_template(
+        'dashboard.html',
+        attack_data=attack_data,
+        action_data=action_data  
+
 if __name__ == '__main__':
     app.run(debug=True)

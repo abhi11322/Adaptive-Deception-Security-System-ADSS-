@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ADSS Dashboard</title>
+</head>
+<body>
+
+<h2>Attack Analytics Dashboard</h2>
+
+<table border="1">
+    <tr>
+        <th>Attack Type</th>
+        <th>Count</th>
+    </tr>
+
+    {% for row in attack_data %}
+    <tr>
+        <td>{{ row[0] }}</td>
+        <td>{{ row[1] }}</td>
+    </tr>
+    {% endfor %}
+</table>
+<h3>Attacker Behavior Analysis</h3>
+
+<table border="1">
+    <tr>
+        <th>Action</th>
+        <th>Count</th>
+    </tr>
+
+    {% for row in action_data %}
+    <tr>
+        <td>{{ row[0] }}</td>
+        <td>{{ row[1] }}</td>
+    </tr>
+    {% endfor %}
+</table>
+</body>
+</html>
