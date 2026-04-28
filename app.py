@@ -3,6 +3,7 @@ import sqlite3
 from datetime import datetime
 import psycopg2
 from detection.detect import detect_attack
+from deception.engine import get_response
 
 app = Flask(__name__)
 
@@ -21,8 +22,12 @@ def login():
     attack_type = detect_attack(username, password)
 
     save_attempt(username, password, attack_type)
+    response = get_response(attack_type)
 
-    return f"Detected: {attack_type}"
+    if response == "fake_dashboard":
+        return render_template('fake_dashboard.html')
+    else:
+        return render_template('login_failed.html')
 
 # Function to save data
 

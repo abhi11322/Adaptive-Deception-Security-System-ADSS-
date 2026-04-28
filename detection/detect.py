@@ -5,10 +5,10 @@ def detect_attack(username, password):
 
     # SQL Injection patterns
     sql_patterns = [
-        r"(\bor\b|\band\b).*=.*",     # OR 1=1
-        r"(['\";])",                  # special SQL chars
-        r"(union.*select)",           # UNION SELECT
-        r"(drop|delete|insert|update)", # SQL keywords
+        r"(\bor\b|\band\b).*=.*",     
+        r"(['\";])",                 
+        r"(union.*select)",           
+        r"(drop|delete|insert|update)", 
     ]
 
     for pattern in sql_patterns:
