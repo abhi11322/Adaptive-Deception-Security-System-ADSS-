@@ -15,5 +15,26 @@
     <h3>Confidential Data</h3>
     <p>Account Balance: $1,250,000</p>
     <p>Access Level: Full Control</p>
+    <script>
+function logAction(action) {
+    fetch('/log_action', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ action: action })
+    });
+}
+
+// Track clicks
+document.addEventListener('click', function() {
+    logAction("User clicked somewhere");
+});
+
+// Track page load
+window.onload = function() {
+    logAction("Dashboard loaded");
+};
+</script>
 </body>
 </html>
