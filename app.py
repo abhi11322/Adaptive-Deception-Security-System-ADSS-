@@ -1,9 +1,15 @@
+import os
+
 from flask import Flask, render_template, request ,jsonify
 import sqlite3
 from datetime import datetime
 import psycopg2
 from detection.detect import detect_attack
 from deception.engine import get_response
+from config import DB_CONFIG
+from ml.model import train_model, predict_attack
+
+model = train_model()
 
 app = Flask(__name__)
 
@@ -18,12 +24,7 @@ def home():
 def log_action():
     action = request.json.get('action')
 
-    conn = psycopg2.connect(
-        host="localhost",
-        database="adss_db",
-        user="postgres",
-        password="Abhiboss@333"
-    )
+    conn = psycopg2.connect(**DB_CONFIG)
 
     cursor = conn.cursor()
 
@@ -44,9 +45,14 @@ def login():
     username = request.form['username']
     password = request.form['password']
 
-    # Save attempt
-    attack_type = detect_attack(username, password)
-
+    rule_based = detect_attack(username, password)
+    ml_based = predict_attack(model, username, password)
+    if rule_based != "Normal":
+        attack_type = rule_based
+    elif ml_based :
+        attack_type = ml_based
+    else:
+         attack_type = "Normal"
     save_attempt(username, password, attack_type)
     response = get_response(attack_type)
 
@@ -61,12 +67,7 @@ def login():
 
 
 def save_attempt(username, password, attack_type):
-    conn = psycopg2.connect(
-        host="localhost",
-        database="adss_db",
-        user="postgres",
-        password="Abhiboss@333"
-    )
+    conn = psycopg2.connect(**DB_CONFIG)
 
     cursor = conn.cursor()
 
@@ -81,12 +82,7 @@ def save_attempt(username, password, attack_type):
 
 @app.route('/dashboard')
 def dashboard():
-    conn = psycopg2.connect(
-        host="localhost",
-        database="adss_db",
-        user="postgres",
-        password="Abhiboss@333"
-    )
+    conn = psycopg2.connect(**DB_CONFIG)
 
     cursor = conn.cursor()
 
