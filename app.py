@@ -50,8 +50,10 @@ def login():
     save_attempt(username, password, attack_type)
     response = get_response(attack_type)
 
-    if response == "fake_dashboard":
-        return render_template('fake_dashboard.html')
+    if response == "db_admin_panel" :
+        return render_template('db_admin.html')
+    elif response == "basic_dashboard":
+        return render_template('basic_dashboard.html')
     else:
         return render_template('login_failed.html')
 
@@ -95,7 +97,7 @@ def dashboard():
         GROUP BY attack_type
     """)
     attack_data = cursor.fetchall()
-     cursor.execute("""
+    cursor.execute("""
         SELECT action, COUNT(*)
         FROM attacker_actions
         GROUP BY action
@@ -108,7 +110,7 @@ def dashboard():
     return render_template(
         'dashboard.html',
         attack_data=attack_data,
-        action_data=action_data  
-
+        action_data=action_data,
+    )
 if __name__ == '__main__':
     app.run(debug=True)
