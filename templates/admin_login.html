@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ADSS Admin Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="login-container">
+    <h1>ADSS Admin Portal</h1>
+
+    <form action="/admin_login" method="POST">
+
+        <input type="text"
+               name="username"
+               placeholder="Admin Username">
+
+        <input type="password"
+               name="password"
+               placeholder="Admin Password">
+
+        <button type="submit">
+            Login
+        </button>
+
+    </form>
+</div>
+
+</body>
+</html>

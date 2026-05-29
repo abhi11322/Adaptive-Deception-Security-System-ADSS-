@@ -1,39 +1,195 @@
 <!DOCTYPE html>
+
 <html>
+
 <head>
-    <title>ADSS Dashboard</title>
+    <title>ADSS Sentinel Dashboard</title>
+
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
 </head>
+
 <body>
 
-<h2>Attack Analytics Dashboard</h2>
+<div class="sidebar">
 
-<table border="1">
-    <tr>
-        <th>Attack Type</th>
-        <th>Count</th>
-    </tr>
 
-    {% for row in attack_data %}
-    <tr>
-        <td>{{ row[0] }}</td>
-        <td>{{ row[1] }}</td>
-    </tr>
-    {% endfor %}
-</table>
-<h3>Attacker Behavior Analysis</h3>
+<h2>ADSS</h2>
 
-<table border="1">
-    <tr>
-        <th>Action</th>
-        <th>Count</th>
-    </tr>
+<a href="#">Dashboard</a>
+<a href="#">Threat Analytics</a>
+<a href="#">Behavior Logs</a>
+<a href="#">Threat Intel</a>
+<a href="/logout">Logout</a>
 
-    {% for row in action_data %}
-    <tr>
-        <td>{{ row[0] }}</td>
-        <td>{{ row[1] }}</td>
-    </tr>
-    {% endfor %}
-</table>
+
+</div>
+
+<div class="main">
+
+
+<h1>Threat Analytics Dashboard</h1>
+
+<div class="stats">
+
+    <div class="stat-card">
+        <h3>Total Attacks</h3>
+        <h1>{{ total_attacks }}</h1>
+    </div>
+
+    <div class="stat-card">
+        <h3>Unique Attackers</h3>
+        <h1>{{ unique_ips }}</h1>
+    </div>
+
+    <div class="stat-card">
+        <h3>Threat Level</h3>
+
+        {% if threat_level == "HIGH" %}
+            <h1 class="red">{{ threat_level }}</h1>
+        {% elif threat_level == "MEDIUM" %}
+            <h1 style="color:orange">{{ threat_level }}</h1>
+        {% else %}
+            <h1 class="green">{{ threat_level }}</h1>
+        {% endif %}
+    </div>
+
+    <div class="stat-card">
+        <h3>System Status</h3>
+        <h1 class="green">ACTIVE</h1>
+    </div>
+
+</div>
+
+<div class="card">
+
+    <h2>Attack Distribution</h2>
+
+    <div style="width: 500px; height: 350px; margin:auto;">
+    <canvas id="attackChart"></canvas>
+    </div>
+</div>
+
+<div class="card">
+
+    <h2>Attack Analytics</h2>
+
+    <table>
+
+        <tr>
+            <th>Attack Type</th>
+            <th>Count</th>
+            <th>Average Risk</th>
+        </tr>
+
+        {% for row in attack_data %}
+        <tr>
+            <td>{{ row[0] }}</td>
+            <td>{{ row[1] }}</td>
+            <td>{{ row[2]|default(0)|round(2) }}</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+</div>
+
+<div class="card">
+
+    <h2>Attacker Behavior Analytics</h2>
+
+    <table>
+
+        <tr>
+            <th>Action</th>
+            <th>Count</th>
+        </tr>
+
+        {% for row in action_data %}
+        <tr>
+            <td>{{ row[0] }}</td>
+            <td>{{ row[1] }}</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+</div>
+
+<div class="card">
+
+    <h2>Threat Intelligence Summary</h2>
+
+    <ul>
+
+        <li>
+            Total login attempts detected:
+            <strong>{{ total_attacks }}</strong>
+        </li>
+
+        <li>
+            Unique attacker IPs observed:
+            <strong>{{ unique_ips }}</strong>
+        </li>
+
+        <li>
+            Current threat level:
+            <strong>{{ threat_level }}</strong>
+        </li>
+
+        <li>
+            Most attack activity has been redirected
+            into deception environments.
+        </li>
+
+        <li>
+            Telemetry collection and attacker
+            behavior monitoring are active.
+        </li>
+
+    </ul>
+
+</div>
+
+
+</div>
+
+<script  src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+<script>
+const labels = {{ chart_labels | tojson }};
+const values = {{ chart_values | tojson }};
+
+new Chart(
+    document.getElementById('attackChart'),
+    {
+        type: 'doughnut',
+
+        data: {
+            labels: labels,
+            datasets: [{
+                data: values
+            }]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'right'
+                }
+            }
+        }
+    }
+);
+</script>
+
 </body>
 </html>

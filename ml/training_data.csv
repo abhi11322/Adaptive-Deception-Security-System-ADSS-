@@ -1,0 +1,84 @@
+username,password,attack_type
+abhi,hello123,Normal
+john,welcome123,Normal
+user1,password2025,Normal
+user2,securelogin,Normal
+user3,myaccount123,Normal
+user4,rahul12345,Normal
+user5,sunshine2025,Normal
+user6,developer123,Normal
+user7,testing123,Normal
+user8,companyportal,Normal
+user9,mypass1234,Normal
+user10,employee2025,Normal
+user11,useraccess,Normal
+user12,safepassword,Normal
+user13,networkadmin,Normal
+user14,project123,Normal
+user15,learningml,Normal
+user16,pythonrocks,Normal
+user17,dataanalyst,Normal
+user18,security2025,Normal
+user19,backenduser,Normal
+user20,frontend123,Normal
+user21,dashboard1,Normal
+user22,cloudsecure,Normal
+user23,postgres123,Normal
+user24,flaskapp2025,Normal
+user25,enterprise1,Normal
+user26,analytics2025,Normal
+user27,monitoring123,Normal
+user28,telemetry2025,Normal
+
+weak1,123,Weak Attempt
+weak2,abc,Weak Attempt
+weak3,111,Weak Attempt
+weak4,qwe,Weak Attempt
+weak5,asd,Weak Attempt
+weak6,12,Weak Attempt
+weak7,1,Weak Attempt
+weak8,22,Weak Attempt
+weak9,pw,Weak Attempt
+weak10,aa,Weak Attempt
+weak11,xyz,Weak Attempt
+weak12,777,Weak Attempt
+weak13,000,Weak Attempt
+weak14,321,Weak Attempt
+weak15,999,Weak Attempt
+
+sus1,',Suspicious Input
+sus2,;,Suspicious Input
+sus3,'or',Suspicious Input
+sus4,'and',Suspicious Input
+sus5,admin',Suspicious Input
+sus6,test',Suspicious Input
+sus7,user;,Suspicious Input
+sus8,abc',Suspicious Input
+sus9,password',Suspicious Input
+sus10,login;,Suspicious Input
+sus11,' OR ',Suspicious Input
+sus12,' AND ',Suspicious Input
+sus13,user'admin,Suspicious Input
+sus14,employee;,Suspicious Input
+sus15,'select',Suspicious Input
+
+sql1,' OR 1=1 --,SQL Injection
+sql2,' OR 'a'='a,SQL Injection
+sql3,admin' OR 'a'='a,SQL Injection
+sql4,' UNION SELECT password FROM users --,SQL Injection
+sql5,' UNION SELECT * FROM users --,SQL Injection
+sql6,'; DROP TABLE users;,SQL Injection
+sql7,'; DELETE FROM users;,SQL Injection
+sql8,' OR 2=2 --,SQL Injection
+sql9,' OR '1'='1,SQL Injection
+sql10,' OR username='admin',SQL Injection
+sql11,' UNION SELECT creditcard FROM customers --,SQL Injection
+sql12,'; UPDATE users SET role='admin';,SQL Injection
+sql13,'; INSERT INTO users VALUES ('hacker');,SQL Injection
+sql14,' OR 999=999 --,SQL Injection
+sql15,' OR x=x --,SQL Injection
+sql16,"' UNION SELECT email,password FROM users --",SQL Injection
+sql17,'; DROP DATABASE company;,SQL Injection
+sql18,' OR ''='',SQL Injection
+sql19,' UNION SELECT admin_credentials FROM vault --,SQL Injection
+sql20,' OR 'admin'='admin,SQL Injection

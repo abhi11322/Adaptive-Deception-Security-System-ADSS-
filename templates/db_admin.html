@@ -1,20 +1,75 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Database Admin Panel</title>
+    <title>Enterprise Database Console</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-    <h2>Database Management System</h2>
 
-    <p>Connected to: production_db</p>
+<div class="sidebar">
+    <h2>ADSS</h2>
 
-    <h3>Tables:</h3>
-    <ul>
-        <li>users</li>
-        <li>transactions</li>
-        <li>admin_credentials</li>
-    </ul>
+    <a href="#">Database</a>
+    <a href="#">Users</a>
+    <a href="#">Transactions</a>
+    <a href="#">Backups</a>
+    <a href="#">Settings</a>
+</div>
 
-    <p>Status: FULL ACCESS</p>
+<div class="main">
+
+    <h1>Enterprise Database Console</h1>
+
+    <div class="stats">
+
+        <div class="stat-card">
+            <h3>Users</h3>
+            <h2>12,453</h2>
+        </div>
+
+        <div class="stat-card">
+            <h3>Transactions</h3>
+            <h2>1,253,887</h2>
+        </div>
+
+        <div class="stat-card">
+            <h3>Status</h3>
+            <h2 class="green">ONLINE</h2>
+        </div>
+
+    </div>
+
+    <div class="card">
+        <h2>Database Tables</h2>
+
+        <ul>
+            <li>users</li>
+            <li>employees</li>
+            <li>transactions</li>
+            <li>payroll</li>
+            <li>admin_credentials</li>
+        </ul>
+    </div>
+
+</div>
+
+<script>
+function logAction(action) {
+    fetch('/log_action', {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({action})
+    });
+}
+
+window.onload = () => {
+    logAction("Visited DB Admin Panel");
+};
+
+document.addEventListener("click", function(e){
+    logAction("Clicked: " + e.target.innerText);
+});
+</script>
+
 </body>
 </html>

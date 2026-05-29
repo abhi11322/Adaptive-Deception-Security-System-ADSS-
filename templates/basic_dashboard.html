@@ -2,11 +2,55 @@
 <html>
 <head>
     <title>User Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-    <h2>Welcome User</h2>
 
-    <p>Access Level: Limited</p>
-    <p>Recent Activity: Viewed profile</p>
+<div class="sidebar">
+    <h2>ADSS</h2>
+
+    <a href="#">Profile</a>
+    <a href="#">Activity</a>
+    <a href="#">Settings</a>
+</div>
+
+<div class="main">
+
+    <h1>Welcome User</h1>
+
+    <div class="stats">
+
+        <div class="stat-card">
+            <h3>Access Level</h3>
+            <h2>Limited</h2>
+        </div>
+
+        <div class="stat-card">
+            <h3>Recent Activity</h3>
+            <h2>14</h2>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+function logAction(action) {
+    fetch('/log_action', {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({action})
+    });
+}
+
+window.onload = () => {
+    logAction("Visited Basic Dashboard");
+};
+
+document.addEventListener("click", function(e){
+    logAction("Clicked: " + e.target.innerText);
+});
+</script>
+
 </body>
 </html>
